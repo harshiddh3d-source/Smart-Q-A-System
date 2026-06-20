@@ -5,7 +5,10 @@ const embedText =
   require("./embedText");
 
 const client =
-  new ChromaClient();
+  new ChromaClient({
+    path:
+      "http://localhost:8000",
+  });
 
 let collection = null;
 
@@ -27,6 +30,7 @@ async function getCollection() {
         await client.createCollection({
           name:
             "knowledge_base",
+          embeddingFunction: null,
         });
 
     }
@@ -49,7 +53,7 @@ async function addDocument(
     await embedText(text);
 
   await collection.add({
-    ids: [id],
+    ids: [String(id)],
     embeddings: [embedding],
     documents: [text],
     metadatas: [metadata],
@@ -76,7 +80,11 @@ async function searchDocuments(
         limit,
     });
 
-  return results.documents?.[0] || [];
+  return (
+    results.documents?.[0] ||
+    []
+  );
+
 }
 
 module.exports = {

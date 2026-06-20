@@ -8,11 +8,7 @@ const db = require("../config/db");
 const upload = multer({
   dest: "uploads/",
 });
-const {
-  addDocument,
-} = require(
-  "../services/vectorStore"
-);
+
 // Add Knowledge
 router.post("/add", async (req, res) => {
   try {
@@ -53,13 +49,7 @@ router.post("/add", async (req, res) => {
           chunk
         ]
       );
-      await addDocument(
-        `${title}-${Date.now()}-${Math.random()}`,
-        chunk,
-        {
-          title,
-        }
-      );
+      
 
     }
     res.json({

@@ -1,24 +1,64 @@
-const {
-  searchDocuments,
-} = require(
-  "./vectorStore"
-);
+const db =
+  require("../config/db");
 
 async function searchKnowledge(
   question
 ) {
 
-  const documents =
-    await searchDocuments(
-      question,
-      5
+  const words =
+    question
+      .toLowerCase()
+      .split(" ");
+
+  const [rows] =
+    await db.execute(
+      `
+      SELECT *
+      FROM knowledge_base
+      `
     );
 
-  return documents.map(
-    (doc) => ({
-      content: doc,
-    })
-  );
+  const scoredRows =
+    rows.map((row) => {
+
+      let score = 0;
+
+      const text =
+        (
+          row.title +
+          " " +
+          row.content
+        ).toLowerCase();
+
+      words.forEach(
+        (word) => {
+
+          if (
+            text.includes(word)
+          ) {
+            score++;
+          }
+
+        }
+      );
+
+      return {
+        ...row,
+        score,
+      };
+
+    });
+
+  return scoredRows
+    .filter(
+      (row) =>
+        row.score > 0
+    )
+    .sort(
+      (a, b) =>
+        b.score - a.score
+    )
+    .slice(0, 5);
 
 }
 

@@ -11,3 +11,14 @@ frontend/.env
 uploads/
 
 chromadb/
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+.next/
+uploads/
+chromadb/
+
+.env
+backend/.env
+frontend/.env
