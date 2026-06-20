@@ -57,9 +57,25 @@ export default function Home() {
       );
 
     if (savedChats) {
+
+      const chats =
+  JSON.parse(savedChats);
+
       setChatSessions(
-        JSON.parse(savedChats)
+        chats
       );
+
+      if (chats.length > 0) {
+
+        setMessages(
+          chats[0].messages
+       );
+
+        setCurrentChatId(
+          chats[0].id
+        );
+      
+      }
     }
   }, []);
 
@@ -488,27 +504,26 @@ export default function Home() {
             🗑 Clear History
           </button>
 
-          <a
-            href="/dashboard"
+          <Link
+            href="/admin/dashboard"
             className="block w-full bg-gray-700 p-3 rounded-lg text-center hover:bg-gray-600"
           >
             📊 Dashboard
-          </a>
+          </Link>
 
-          <a
-            href="/dashboard/knowledge"
+          <Link
+           href="/admin/knowledge"
             className="block w-full bg-gray-700 p-3 rounded-lg text-center hover:bg-gray-600"
           >
             📚 Add Knowledge
-          </a>
-          
-          <a
-            href="/dashboard/knowledge-manager"
+          </Link>
+
+          <Link
+            href="/admin"
             className="block w-full bg-gray-700 p-3 rounded-lg text-center hover:bg-gray-600"
           >
             🗂 Knowledge Manager
-         </a>
-
+          </Link>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4">

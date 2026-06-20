@@ -63,6 +63,8 @@ router.post("/ask", async (req, res) => {
             `Answer in Hindi: ${question}`,
             finalContext
           );
+          console.log("QUESTION:", question);
+          console.log("ANSWER:", answer);
 
       } else {
 
@@ -71,7 +73,8 @@ router.post("/ask", async (req, res) => {
             question,
             finalContext
           );
-
+          console.log("QUESTION:", question);
+          console.log("ANSWER:", answer);
       }
 
     }if (

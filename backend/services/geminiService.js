@@ -37,15 +37,16 @@ Answer:
       prompt
     );
 
-  console.log(
-    "FULL GEMINI RESPONSE:"
-  );
-  console.log(result);
+  console.log("FULL GEMINI RESPONSE:");
+console.log(result);
 
-  return (
-    result.response.text() ||
-    "Gemini returned empty response"
-  );
+const text =
+  result.response.text();
+
+console.log("GEMINI TEXT:");
+console.log(text);
+
+return text;
 }
 
 module.exports =
